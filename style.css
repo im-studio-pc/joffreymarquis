@@ -1,0 +1,213 @@
+/* ==========================================================
+   1. VARIABLES : COULEURS ET RÉGLAGES
+   Change les couleurs de tout le site ici.
+   ========================================================== */
+:root {
+    --bg: #243a30;          /* Fond principal (vert forêt) */
+    --bg-alt: #1e2125;      /* Fond des sections alternées */
+    --card: #2d463a;        /* Fond des cartes */
+    --ink: #eef0e8;         /* Texte principal (clair) */
+    --footer: #14231c;      /* Fond du pied de page */
+    --on-accent: #14231c;   /* Texte sur les boutons à la couleur d'accent */
+    --muted: #b3c2b6;       /* Texte secondaire */
+    --accent: #d9a35b;      /* Couleur d'accent (miel / bois clair) */
+    --line: #3d5a4b;        /* Traits et bordures */
+    --radius: 6px;
+    --nav-height: 72px;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
+section[id] { scroll-margin-top: var(--nav-height); }
+
+/* ==========================================================
+   3. NAVIGATION
+   ========================================================== */
+.navbar {
+    position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-height);
+    background: rgba(30, 33, 37, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); z-index: 100;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.logo { font-family: var(--serif); font-size: 1.4rem; letter-spacing: 0.5px; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 0.92rem; color: var(--muted); transition: color .2s; }
+.nav-links a:hover { color: var(--accent); }
+
+.burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+.burger span { display: block; width: 26px; height: 2px; background: var(--ink); transition: transform .3s, opacity .3s; }
+.burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ==========================================================
+   4. BOUTONS
+   ========================================================== */
+.btn { display: inline-block; padding: 13px 30px; border: 1px solid transparent; font-weight: 600; font-size: .95rem; letter-spacing: .3px; transition: background .2s, color .2s, transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: #e8b873; }
+.btn-outline { border-color: #fff; color: #fff; }
+.btn-outline:hover { background: #fff; color: var(--on-accent); }
+
+/* ==========================================================
+   5. ACCUEIL (HERO)
+   Pour une photo de fond : remplace le dégradé par
+   url("images/hero.jpg") dans la ligne "background-image".
+   ========================================================== */
+.hero {
+    min-height: 100vh; display: flex; align-items: center; padding-top: var(--nav-height); color: #fff;
+    background-image:
+        linear-gradient(rgba(20,35,28,.55), rgba(20,35,28,.72)),
+        linear-gradient(135deg, #3d5a4b 0%, #14231c 100%);
+    background-size: cover; background-position: center;
+}
+.eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: .8rem; color: var(--accent); margin-bottom: 20px; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.15; margin-bottom: 22px; }
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero-text { max-width: 580px; color: #e3e9e1; font-size: 1.1rem; margin-bottom: 34px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+
+/* ==========================================================
+   6. SECTIONS (titres, grilles)
+   ========================================================== */
+.section { padding: 100px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 12px; }
+.section-title::after { content: ""; display: block; width: 48px; height: 2px; background: var(--accent); margin-top: 12px; }
+.section-subtitle { color: var(--muted); margin-bottom: 46px; max-width: 600px; }
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ==========================================================
+   7. À PROPOS
+   ========================================================== */
+.about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+.about-grid p { color: var(--muted); margin-bottom: 14px; }
+.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.portrait-placeholder { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #4a6b5a, #2d463a); color: #fff; font-family: var(--serif); font-size: 1.1rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.facts li { color: var(--muted); font-size: .92rem; }
+.facts strong { color: var(--ink); display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 400; }
+
+/* ==========================================================
+   8. RÉALISATIONS
+   ========================================================== */
+.project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.project:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+.project-img { width: 100%; height: 230px; object-fit: cover; }
+.img-1 { background: linear-gradient(135deg, #5d7d6c, #1f3329); }
+.img-2 { background: linear-gradient(135deg, #b08a5e, #5a4128); }
+.img-3 { background: linear-gradient(135deg, #6f8a80, #2a3f37); }
+.project-body { padding: 22px; }
+.project-body h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin: 6px 0 8px; }
+.project-body p { color: var(--muted); font-size: .95rem; }
+.tag { text-transform: uppercase; letter-spacing: 2px; font-size: .7rem; color: var(--accent); font-weight: 700; }
+
+/* ==========================================================
+   8 bis. PROJET MIS EN AVANT (photos + texte + fiche)
+   ========================================================== */
+.featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+.featured-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.shot { display: block; padding: 0; border: 0; background: var(--card); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+.shot img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .5s ease; }
+.shot:hover img, .shot:focus-visible img { transform: scale(1.05); }
+.shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shot-main { grid-column: 1 / -1; }
+.shot-main img { aspect-ratio: 4 / 3; }
+.featured-info h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.25; margin: 8px 0 16px; }
+.featured-info p { color: var(--muted); margin-bottom: 14px; }
+.fiche { margin-top: 22px; border-top: 1px solid var(--line); }
+.fiche div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.fiche dt { color: var(--muted); }
+.fiche dd { color: var(--ink); font-family: var(--serif); text-align: right; }
+
+/* 2e projet : photos en 1 grande + 3 petites, texte à gauche sur ordinateur */
+.featured-gallery.trio { grid-template-columns: repeat(3, 1fr); }
+.featured-reverse { grid-template-columns: 1fr 1.25fr; }
+.featured-reverse .featured-gallery { order: 2; }
+
+/* Fenêtre d'agrandissement des photos */
+.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(10, 14, 12, .92); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(92vw, 1000px); max-height: 88vh; border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.lightbox-close { position: absolute; top: 14px; right: 22px; background: none; border: 0; color: #fff; font-size: 2.6rem; line-height: 1; cursor: pointer; }
+.lightbox-close:hover { color: var(--accent); }
+
+/* ==========================================================
+   9. EXPERTISES (cartes)
+   ========================================================== */
+.card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 28px; transition: transform .25s; }
+.card:hover { transform: translateY(-4px); }
+.card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: .95rem; }
+
+/* ==========================================================
+   10. DÉMARCHE (étapes)
+   ========================================================== */
+.step { padding: 8px 4px; }
+.step-number { font-family: var(--serif); font-size: 2.4rem; color: var(--accent); display: block; line-height: 1; margin-bottom: 12px; }
+.step h3 { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; margin-bottom: 6px; }
+.step p { color: var(--muted); font-size: .95rem; }
+
+/* ==========================================================
+   11. CONTACT
+   ========================================================== */
+.contact-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.contact-link { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; font-family: var(--serif); font-size: 1.15rem; transition: border-color .2s, transform .2s; }
+.contact-link span { display: block; font-family: var(--sans); text-transform: uppercase; letter-spacing: 2px; font-size: .7rem; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+a.contact-link:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+/* ==========================================================
+   12. PIED DE PAGE
+   ========================================================== */
+.footer { background: var(--footer); color: var(--muted); padding: 30px 0; text-align: center; font-size: .9rem; }
+.footer strong { color: #fff; }
+.footer-credit { margin-top: 4px; font-size: .8rem; opacity: .7; }
+.footer-credit a { text-decoration: underline; }
+
+/* ==========================================================
+   13. ANIMATION D'APPARITION (activée par script.js)
+   ========================================================== */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ==========================================================
+   14. RESPONSIVE
+   ========================================================== */
+@media (max-width: 900px) {
+    .featured { grid-template-columns: 1fr; gap: 28px; }
+    .featured-reverse { grid-template-columns: 1fr; }
+    .featured-reverse .featured-gallery { order: 0; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .portrait { max-width: 360px; }
+}
+@media (max-width: 700px) {
+    .burger { display: flex; }
+    .nav-links {
+        position: absolute; top: var(--nav-height); left: 0; width: 100%; flex-direction: column; gap: 0;
+        background: #1e2125; border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .3s ease;
+    }
+    .nav-links.open { max-height: 420px; }
+    .nav-links a { padding: 16px 5%; border-top: 1px solid var(--line); }
+    .grid-3, .grid-4, .contact-list { grid-template-columns: 1fr; }
+    .section { padding: 70px 0; }
+}

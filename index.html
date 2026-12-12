@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================
+         RÉFÉRENCEMENT (le plus important pour être trouvé sur Google)
+         - Le titre et la description apparaissent dans les résultats Google.
+         - Garde "Joffrey Marquis" et "Architecte" + "Liège" dans le titre.
+         - REMPLACE https://www.joffreymarquis.be/ par la vraie adresse du site
+           (dans "canonical", "og:url", "og:image" et dans le JSON-LD plus bas).
+         ============================================================ -->
+    <title>Joffrey Marquis | Architecte à Liège</title>
+    <meta name="description" content="Joffrey Marquis, architecte à Liège : maisons contemporaines, ossature bois, rénovations et extensions. Découvrez ses réalisations et prenez contact.">
+    <link rel="canonical" href="https://im-studio-pc.github.io/joffreymarquis/">
+    <meta name="author" content="Joffrey Marquis">
+    <meta name="theme-color" content="#1e2125">
+
+    <!-- Aperçu quand le lien est partagé (Facebook, LinkedIn, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_BE">
+    <meta property="og:title" content="Joffrey Marquis | Architecte à Liège">
+    <meta property="og:description" content="Maisons contemporaines, ossature bois, rénovations et extensions à Liège.">
+    <meta property="og:url" content="https://www.joffreymarquis.be/">
+    <meta property="og:image" content="https://www.joffreymarquis.be/images/apercu.jpg">
+
+    <!-- Données structurées : aident Google à relier le NOM au site -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Joffrey Marquis",
+        "jobTitle": "Architecte",
+        "url": "https://www.joffreymarquis.be/",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Liège",
+            "addressCountry": "BE"
+        },
+        "sameAs": [
+            "https://be.linkedin.com/in/joffrey-marquis-13b92629"
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         BARRE DE NAVIGATION (fixe en haut)
+         Chaque lien pointe vers l'id d'une section (ex : #realisations)
+         ============================================================ -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#accueil" class="logo">Joffrey <span>Marquis</span></a>
+
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À propos</a>
+                <a href="#realisations">Réalisations</a>
+                <a href="#demarche">Démarche</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ============================================================
+             SECTION 1 : ACCUEIL
+             Le H1 contient le nom complet : très important pour Google.
+             Pour une photo de fond : voir ".hero" dans style.css.
+             ============================================================ -->
+        <section class="hero" id="accueil">
+            <div class="container hero-inner">
+                <p class="eyebrow">Architecte · Liège, Belgique</p>
+                <h1>Joffrey Marquis,<br><em>architecte à Liège</em></h1>
+                <p class="hero-text">
+                    Maisons contemporaines, ossature bois, rénovations et extensions :
+                    des projets construits sur mesure, de la première esquisse jusqu'à la fin des travaux.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#realisations" class="btn btn-primary">Voir les réalisations</a>
+                    <a href="#contact" class="btn btn-outline">Prendre contact</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2 : À PROPOS
+             Remplace le texte par la vraie présentation (parcours, valeurs).
+             Pour la photo : mets "images/joffrey.jpg" et suis le commentaire.
+             ============================================================ -->
+        <section class="section" id="apropos">
+            <div class="container about-grid">
+                <!-- Photo : remplace la div par
+                     <img src="images/joffrey.jpg" alt="Portrait de Joffrey Marquis, architecte à Liège" class="portrait"> -->
+                <img src="images/portait_papa.jpeg" alt="Portrait de Joffrey Marquis, architecte à Liège" class="portrait" width="638" height="637" loading="lazy" style="object-position: 35% center;">
+
+                <div>
+                    <h2 class="section-title">À propos</h2>
+                    <p>
+                        <!-- TEXTE D'EXEMPLE : à remplacer -->
+                        Architecte à Liège, je conçois des habitations adaptées au terrain,
+                        au budget et au mode de vie de chacun. Chaque projet part d'une écoute
+                        concrète de vos besoins, avec un souci constant de lumière naturelle et de justesse.
+                    </p>
+                    <p>
+                        Diplômé de l'Institut supérieur d'architecture Saint-Luc à Liège, j'assure
+                        le suivi complet du dossier : avant-projet, demande de permis et direction de chantier.
+                    </p>
+                    <ul class="facts">
+                        <li><strong>Liège</strong> et région liégeoise</li>
+                        <li><strong>Ossature bois</strong> &amp; contemporain</li>
+                        <li><strong>Accompagnement</strong> de A à Z</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3 : RÉALISATIONS
+             Un projet mis en avant : 3 photos (cliquables pour agrandir) + texte + fiche.
+             POUR AJOUTER UN AUTRE PROJET : copie tout le bloc <article class="featured">
+             et colle-le juste en dessous, puis change les photos et les textes.
+             Photos : dossier "images". Garde des noms simples, sans accents ni espaces.
+             ============================================================ -->
+        <section class="section section-alt" id="realisations">
+            <div class="container">
+                <h2 class="section-title">Réalisations</h2>
+                <p class="section-subtitle">Des projets menés de l'étude à la réalisation.</p>
+
+                <article class="featured">
+                    <!-- PHOTOS (clic = agrandir). Pour changer une photo : modifie src, data-full et alt. -->
+                    <div class="featured-gallery">
+                        <button type="button" class="shot shot-main" data-full="images/maison-ossature-bois-liege-facade.webp" aria-label="Agrandir la photo : façade principale">
+                            <img src="images/maison-ossature-bois-liege-facade.webp" alt="Façade d'une maison en ossature bois à Liège avec toiture à pente et terrasse en bois, architecte Joffrey Marquis" width="960" height="960" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-full="images/maison-ossature-bois-liege-cote.webp" aria-label="Agrandir la photo : vue de côté">
+                            <img src="images/maison-ossature-bois-liege-cote.webp" alt="Vue latérale de la maison en ossature bois à Liège, bardage en bois et toiture en zinc" width="960" height="960" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-full="images/maison-ossature-bois-liege-bardeaux.webp" aria-label="Agrandir la photo : bardage en bardeaux">
+                            <img src="images/maison-ossature-bois-liege-bardeaux.webp" alt="Détail du bardage en bardeaux de bois de la maison contemporaine à Liège" width="960" height="960" loading="lazy">
+                        </button>
+                    </div>
+
+                    <!-- TEXTE ET FICHE DU PROJET -->
+                    <div class="featured-info">
+                        <span class="tag">Bois · Contemporain · Nouvelle construction</span>
+                        <h3>Construction d'une maison en ossature bois à Liège</h3>
+                        <p>
+                            L'essence du projet est d'implanter la maison sur le terrain de sorte à pouvoir bénéficier
+                            de la protection des pluies grâce à un bosquet existant au nord-ouest, tout en lui permettant
+                            de capter au maximum les apports solaires.
+                        </p>
+                        <p>
+                            Les fonctions de l'habitat ont été distribuées suivant une parité pièces chaudes / pièces
+                            froides et suivant l'organisation des activités sur le terrain. La maison est construite en
+                            ossature bois par le maître de l'ouvrage, qui est menuisier-charpentier.
+                        </p>
+                        <dl class="fiche">
+                            <div><dt>Année de construction</dt><dd>2010</dd></div>
+                            <div><dt>Province</dt><dd>Liège</dd></div>
+                            <div><dt>Nombre de façades</dt><dd>4</dd></div>
+                            <div><dt>Type</dt><dd>Nouvelle construction</dd></div>
+                        </dl>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Fenêtre d'agrandissement des photos (gérée par script.js) -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer">&times;</button>
+            <img alt="" id="lightbox-img">
+        </div>
+
+        <!-- ============================================================
+             SECTION 4 : 2e PROJET (à la place des Expertises)
+             Même principe que le projet précédent : 4 photos cliquables + texte + fiche.
+             Pour retirer une photo : supprime le bloc <button class="shot"> correspondant.
+             ============================================================ -->
+        <section class="section" id="projet-maison-contemporaine" aria-label="Projet : maison contemporaine à Liège">
+            <div class="container">
+                <article class="featured featured-reverse">
+                    <!-- PHOTOS (clic = agrandir). Pour changer une photo : modifie src, data-full et alt. -->
+                    <div class="featured-gallery trio">
+                        <button type="button" class="shot shot-main" data-full="images/maison-contemporaine-liege-facade-pierre-bois.webp" aria-label="Agrandir la photo : façade en pierre et bois">
+                            <img src="images/maison-contemporaine-liege-facade-pierre-bois.webp" alt="Maison contemporaine à Liège : niveau supérieur en bardage bois en porte-à-faux sur un socle en pierre, architecte Joffrey Marquis" width="960" height="960" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-full="images/maison-contemporaine-liege-baies-vitrees.webp" aria-label="Agrandir la photo : baies vitrées sur la terrasse">
+                            <img src="images/maison-contemporaine-liege-baies-vitrees.webp" alt="Séjour de la maison contemporaine à Liège avec grandes baies vitrées donnant sur la forêt" width="960" height="960" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-full="images/maison-contemporaine-liege-sejour-plafond-bois.webp" aria-label="Agrandir la photo : séjour avec plafond en bois">
+                            <img src="images/maison-contemporaine-liege-sejour-plafond-bois.webp" alt="Intérieur du séjour avec plafond en bois, mur en pierre et sol en béton, maison à Liège" width="960" height="960" loading="lazy">
+                        </button>
+                        <button type="button" class="shot" data-full="images/maison-contemporaine-liege-entree.webp" aria-label="Agrandir la photo : entrée de la maison pendant le chantier">
+                            <img src="images/maison-contemporaine-liege-entree.webp" alt="Entrée couverte de la maison contemporaine à Liège, pendant le chantier, bardage bois et pierre" width="960" height="960" loading="lazy">
+                        </button>
+                    </div>
+
+                    <!-- TEXTE ET FICHE DU PROJET -->
+                    <div class="featured-info">
+                        <span class="tag">Bois · Nouvelle construction</span>
+                        <h3>Construction d'une maison contemporaine à Liège</h3>
+                        <p>
+                            La maison est implantée en recul de la route, à la ligne de crête paysagère, où le site
+                            plonge dans les fonds boisés du Parc du Mary.
+                        </p>
+                        <p>
+                            S'inspirant des archétypes de la caverne et du nid, le projet est à deux niveaux : l'un,
+                            minéral, ancré au terrain pour les espaces de vie, et l'autre, végétal, projeté dans les
+                            cimes pour la nuit.
+                        </p>
+                        <p>
+                            L'architecture horizontale se veut discrète et apaisante, renforcée par l'emploi de
+                            matériaux naturels : pierre, terre cuite, bois, argile et liège.
+                        </p>
+                        <dl class="fiche">
+                            <div><dt>Année de construction</dt><dd>2018</dd></div>
+                            <div><dt>Province</dt><dd>Liège</dd></div>
+                            <div><dt>Nombre de façades</dt><dd>4</dd></div>
+                            <div><dt>Source d'énergie</dt><dd>Bois et solaire</dd></div>
+                        </dl>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5 : DÉMARCHE (4 étapes)
+             ============================================================ -->
+        <section class="section section-alt" id="demarche">
+            <div class="container">
+                <h2 class="section-title">Ma démarche</h2>
+                <p class="section-subtitle">Une méthode structurée, étape par étape.</p>
+
+                <div class="grid grid-4">
+                    <div class="step"><span class="step-number">01</span><h3>Écoute</h3><p>Visite des lieux, analyse de vos attentes et cadrage du budget.</p></div>
+                    <div class="step"><span class="step-number">02</span><h3>Conception</h3><p>Premières esquisses, plans et mises au point jusqu'au projet retenu.</p></div>
+                    <div class="step"><span class="step-number">03</span><h3>Autorisations</h3><p>Préparation et suivi de la demande de permis d'urbanisme.</p></div>
+                    <div class="step"><span class="step-number">04</span><h3>Chantier</h3><p>Suivi de l'exécution des travaux jusqu'à la réception.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6 : CONTACT
+             REMPLACE l'email, le téléphone et l'adresse par les vrais.
+             ============================================================ -->
+        <section class="section" id="contact">
+            <div class="container contact-box">
+                <h2 class="section-title">Contact</h2>
+                <p class="section-subtitle">Un projet en tête ? Échangeons à ce sujet.</p>
+
+                <div class="contact-list">
+                    <a href="mailto:contact@exemple.be" class="contact-link"><span>Email</span>exemple.exemple@gmail.com</a>
+                    <a href="tel:+32000000000" class="contact-link"><span>Téléphone</span>+32 exemple 00 00</a>
+                    <a href="https://be.linkedin.com/in/joffrey-marquis-13b92629" target="_blank" rel="noopener" class="contact-link"><span>LinkedIn</span>Joffrey Marquis</a>
+                    <div class="contact-link"><span>Adresse</span>Liège, Belgique</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         PIED DE PAGE
+         ============================================================ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p><strong>Joffrey Marquis</strong> · Architecte à Liège &copy; 2026</p>
+            <p class="footer-credit">Site réalisé par <a href="https://im-studio-pc.github.io/imstudio/" target="_blank" rel="noopener">IM Studio</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
