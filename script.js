@@ -1,76 +1,178 @@
 /* ==========================================================
-   1. MENU BURGER (mobile)
+   1. MENU MOBILE & FERMETURE SUR ANCRE
    ========================================================== */
 const burger = document.getElementById("burger");
 const navLinks = document.getElementById("nav-links");
+const navbar = document.getElementById("navbar");
 
-burger.addEventListener("click", function () {
-    const ouvert = navLinks.classList.toggle("open");
-    burger.classList.toggle("active", ouvert);
-    burger.setAttribute("aria-expanded", ouvert);
-});
+function setMenuState(open) {
+    if (!burger || !navLinks) return;
+    navLinks.classList.toggle("open", open);
+    burger.classList.toggle("active", open);
+    burger.setAttribute("aria-expanded", String(open));
+}
 
-/* ==========================================================
-   2. DÉFILEMENT FLUIDE + FERMETURE DU MENU
-   Le défilement doux est géré en CSS (scroll-behavior).
-   Ici, on referme simplement le menu mobile après un clic.
-   ========================================================== */
-document.querySelectorAll('a[href^="#"]').forEach(function (lien) {
-    lien.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        burger.classList.remove("active");
-        burger.setAttribute("aria-expanded", "false");
+if (burger && navLinks) {
+    burger.addEventListener("click", function () {
+        const isOpen = !navLinks.classList.contains("open");
+        setMenuState(isOpen);
     });
-});
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function () {
+            setMenuState(false);
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navLinks.classList.contains("open")) {
+            setMenuState(false);
+            burger.focus();
+        }
+    });
+}
 
 /* ==========================================================
-   3. APPARITION DOUCE DES BLOCS AU DÉFILEMENT
-   Les éléments listés ci-dessous s'affichent en fondu.
-   Si le navigateur ne supporte pas la fonction, tout reste visible.
+   2. PROGRESSION DE DÉFILEMENT & ADAPTATION HEADER
    ========================================================== */
-if ("IntersectionObserver" in window) {
-    const elements = document.querySelectorAll(".featured, .card, .step, .contact-link, .about-grid > *");
-    const observateur = new IntersectionObserver(function (entrees) {
-        entrees.forEach(function (entree) {
-            if (entree.isIntersecting) {
-                entree.target.classList.add("visible");
-                observateur.unobserve(entree.target);
+const progressBar = document.getElementById("scroll-progress");
+const darkSections = document.querySelectorAll(".surface-dark");
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a:not(.nav-cta)'));
+const trackedSections = navAnchors
+    .map(function (a) {
+        const target = document.querySelector(a.getAttribute("href"));
+        return target ? { link: a, section: target } : null;
+    })
+    .filter(Boolean);
+
+let tickScheduled = false;
+
+function updateScrollUI() {
+    tickScheduled = false;
+
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+        const ratio = Math.min(Math.max(window.scrollY / docHeight, 0), 1);
+        progressBar.style.transform = "scaleX(" + ratio + ")";
+    }
+
+    if (navbar) {
+        const navRect = navbar.getBoundingClientRect();
+        const overDark = Array.from(darkSections).some(function (sec) {
+            const r = sec.getBoundingClientRect();
+            return r.top <= navRect.bottom && r.bottom >= navRect.top;
+        });
+        navbar.classList.toggle("is-over-dark", overDark);
+    }
+
+    const markerY = window.scrollY + (navbar ? navbar.offsetHeight + 80 : 140);
+    let currentId = "";
+    trackedSections.forEach(function (item) {
+        if (item.section.offsetTop <= markerY) {
+            currentId = item.section.id;
+        }
+    });
+
+    trackedSections.forEach(function (item) {
+        item.link.classList.toggle("is-active", item.section.id === currentId);
+    });
+}
+
+window.addEventListener("scroll", function () {
+    if (!tickScheduled) {
+        tickScheduled = true;
+        window.requestAnimationFrame(updateScrollUI);
+    }
+}, { passive: true });
+
+window.addEventListener("resize", updateScrollUI, { passive: true });
+updateScrollUI();
+
+/* ==========================================================
+   3. RÉVÉLATION FLUIDE AU DÉFILEMENT
+   ========================================================== */
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealItems = document.querySelectorAll(".reveal");
+
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach(function (el) {
+        el.classList.add("is-visible");
+    });
+} else {
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12 });
+    }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px"
+    });
 
-    elements.forEach(function (el) {
-        el.classList.add("reveal");
-        observateur.observe(el);
+    revealItems.forEach(function (el) {
+        observer.observe(el);
     });
 }
 
 /* ==========================================================
-   4. AGRANDISSEMENT DES PHOTOS (clic sur une photo du projet)
-   Clic sur une photo = elle s'ouvre en grand.
-   Pour fermer : clic n'importe où, bouton ×, ou touche Échap.
+   4. LIGHTBOX PHOTOGRAPHIQUE
    ========================================================== */
-const fenetre = document.getElementById("lightbox");
-const imageGrande = document.getElementById("lightbox-img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+let lastFocusedTrigger = null;
 
-function ouvrirPhoto(bouton) {
-    const petite = bouton.querySelector("img");
-    imageGrande.src = bouton.dataset.full;
-    imageGrande.alt = petite ? petite.alt : "";
-    fenetre.hidden = false;
+function openLightbox(button) {
+    if (!lightbox || !lightboxImg) return;
+    const img = button.querySelector("img");
+    const label = button.querySelector(".shot-label");
+    lastFocusedTrigger = button;
+
+    lightboxImg.src = button.dataset.full || (img ? img.src : "");
+    lightboxImg.alt = img ? img.alt : "";
+    if (lightboxCaption) {
+        lightboxCaption.textContent = label ? label.textContent : (img ? img.alt : "");
+    }
+
+    lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
 }
 
-function fermerPhoto() {
-    fenetre.hidden = true;
-    imageGrande.removeAttribute("src");
+function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (lightboxImg) lightboxImg.removeAttribute("src");
     document.body.style.overflow = "";
+    if (lastFocusedTrigger) {
+        lastFocusedTrigger.focus();
+        lastFocusedTrigger = null;
+    }
 }
 
-document.querySelectorAll(".shot").forEach(function (bouton) {
-    bouton.addEventListener("click", function () { ouvrirPhoto(bouton); });
+document.querySelectorAll(".shot").forEach(function (button) {
+    button.addEventListener("click", function () {
+        openLightbox(button);
+    });
 });
-fenetre.addEventListener("click", fermerPhoto);
-document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !fenetre.hidden) fermerPhoto();
+
+if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+}
+
+if (lightbox) {
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+}
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && lightbox && !lightbox.hidden) {
+        closeLightbox();
+    }
 });
